@@ -84,11 +84,10 @@ return {
 		-- AUTOFORMAT
 		-------------------------------------
 		vim.api.nvim_create_autocmd("BufWritePre", {
-            callback = function()
-			    vim.lsp.buf.format({ async = false })
-		    end,
-
-        })
+			callback = function()
+				vim.lsp.buf.format({ async = false })
+			end,
+		})
 
 		-------------------------------------
 		-- DIAGNOSTICS
@@ -172,8 +171,6 @@ return {
 				"black",
 				"flake8",
 				"clang-format",
-				"clang-check",
-				"rustfmt",
 			},
 		})
 
@@ -181,7 +178,7 @@ return {
 		-- DAP + UI
 		-------------------------------------
 		require("mason-nvim-dap").setup({
-			ensure_installed = { "python", "node2", "codelldb", "java-debug-adapter" },
+			ensure_installed = { "python", "js-debug-adapter", "codelldb", "java-debug-adapter" },
 			automatic_installation = true,
 		})
 
