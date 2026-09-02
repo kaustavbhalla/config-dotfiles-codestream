@@ -119,7 +119,42 @@ return {
 			cssls = {},
 			pyright = {},
 			jdtls = {},
-			rust_analyzer = {},
+		rust_analyzer = {},
+			gopls = {
+				settings = {
+					gopls = {
+						gofumpt = true,
+						codelenses = {
+							gc_details = false,
+							generate = true,
+							regenerate_cgo = true,
+							run_govulncheck = true,
+							test = true,
+							tidy = true,
+							upgrade_dependency = true,
+							vendor = true,
+						},
+						hints = {
+							assignVariableTypes = true,
+							compositeLiteralFields = true,
+							compositeLiteralTypes = true,
+							constantValues = true,
+							functionTypeParameters = true,
+							parameterNames = true,
+							rangeVariableTypes = true,
+						},
+						analyses = {
+							nilness = true,
+							unusedparams = true,
+							unusedwrite = true,
+							useany = true,
+						},
+						usePlaceholders = true,
+						completeUnimported = true,
+						deepCompletion = true,
+					},
+				},
+			},
 		}
 
 		local ensure = vim.tbl_keys(servers)
@@ -161,6 +196,8 @@ return {
 				null_ls.builtins.formatting.clang_format,
 				null_ls.builtins.diagnostics.clang_check,
 				null_ls.builtins.formatting.rustfmt,
+				null_ls.builtins.formatting.goimports,
+				null_ls.builtins.diagnostics.golangci_lint,
 			},
 		})
 
@@ -171,6 +208,8 @@ return {
 				"black",
 				"flake8",
 				"clang-format",
+				"goimports",
+				"golangci-lint",
 			},
 		})
 
@@ -178,7 +217,7 @@ return {
 		-- DAP + UI
 		-------------------------------------
 		require("mason-nvim-dap").setup({
-			ensure_installed = { "python", "js-debug-adapter", "codelldb", "java-debug-adapter" },
+			ensure_installed = { "python", "js-debug-adapter", "codelldb", "java-debug-adapter", "delve" },
 			automatic_installation = true,
 		})
 

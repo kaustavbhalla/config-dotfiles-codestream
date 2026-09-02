@@ -29,3 +29,8 @@ require("lazy").setup({
 require("core.keymaps")
 
 vim.opt.makeprg = "g++ -std=c++2b % -o %:r"
+vim.opt.smartindent = true
+vim.opt.cindent = true
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.expandtab = true
